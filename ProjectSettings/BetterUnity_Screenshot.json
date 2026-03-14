@@ -1,0 +1,36 @@
+{
+    "outputPath": "C:/Users/crazy/OneDrive/Desktop",
+    "selectedPresetIndex": 1,
+    "useCustomSize": false,
+    "customWidth": 1920,
+    "customHeight": 1080,
+    "hideUI": true,
+    "target": 0,
+    "openAfterCapture": true,
+    "presets": [
+        {
+            "id": "9b4961f2-ae66-47c8-9799-db01f2e57ffb",
+            "name": "HD",
+            "width": 1280,
+            "height": 720
+        },
+        {
+            "id": "d3757c70-af61-4e7b-a6fd-44822430869c",
+            "name": "Full HD",
+            "width": 1920,
+            "height": 1080
+        },
+        {
+            "id": "801dfc31-14d4-47ec-b3a4-6d77b6a71978",
+            "name": "2K",
+            "width": 2560,
+            "height": 1440
+        },
+        {
+            "id": "e240a570-34ae-4f18-a3eb-92b367bcf174",
+            "name": "4K",
+            "width": 3840,
+            "height": 2160
+        }
+    ]
+}

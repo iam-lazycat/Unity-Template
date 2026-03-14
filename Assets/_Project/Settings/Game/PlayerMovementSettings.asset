@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81eb1419be83a724bb50789c2100724e, type: 3}
+  m_Name: PlayerMovementSettings
+  m_EditorClassIdentifier: Assembly-CSharp::MovementSettings
+  walkSpeed: 3.5
+  runSpeed: 6
+  crouchSpeed: 2
+  jumpForce: 10
+  gravity: 50
+  airControl: 0.15
+  standingHeight: 2
+  crouchHeight: 1
+  crouchTransitionSpeed: 6
+  groundCheckRadius: 0.1
+  groundCheckDistance: 0.1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 895
+  stepOffset: 0.25
+  pushPower: 1.5
+  canWalk: 1
+  canRun: 1
+  canCrouch: 1
+  canJump: 1
+  enableAirControl: 1
+  sprintHoldMode: 1
+  crouchHoldMode: 0

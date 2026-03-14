@@ -1,0 +1,85 @@
+{
+    "tasks": [
+        {
+            "id": "998c04c9-2b6b-48da-a90f-142967b81edb",
+            "name": "asdasd",
+            "description": "",
+            "priorityId": "1de45d97-2a88-4373-ae7f-40f9be9a83d5",
+            "label": "",
+            "deadline": "",
+            "status": 1,
+            "list": 1,
+            "completed": true,
+            "createdAt": "2026-03-01T20:54:07.8252847+05:30",
+            "attachments": []
+        },
+        {
+            "id": "8beb51f0-4c75-41ef-9c11-777dd5132ac1",
+            "name": "asdasd",
+            "description": "",
+            "priorityId": "1de45d97-2a88-4373-ae7f-40f9be9a83d5",
+            "label": "",
+            "deadline": "",
+            "status": 0,
+            "list": 0,
+            "completed": false,
+            "createdAt": "2026-03-06T15:51:32.8763935+05:30",
+            "attachments": []
+        }
+    ],
+    "priorities": [
+        {
+            "id": "15c647e6-86e0-4d6c-9216-bff9680c04d2",
+            "name": "Low",
+            "color": {
+                "r": 0.3499999940395355,
+                "g": 0.7200000286102295,
+                "b": 0.4000000059604645,
+                "a": 1.0
+            },
+            "order": 0
+        },
+        {
+            "id": "1de45d97-2a88-4373-ae7f-40f9be9a83d5",
+            "name": "Medium",
+            "color": {
+                "r": 0.8999999761581421,
+                "g": 0.7799999713897705,
+                "b": 0.25,
+                "a": 1.0
+            },
+            "order": 1
+        },
+        {
+            "id": "8308873e-b021-47d5-acf5-083c039797d0",
+            "name": "High",
+            "color": {
+                "r": 0.949999988079071,
+                "g": 0.5199999809265137,
+                "b": 0.20000000298023225,
+                "a": 1.0
+            },
+            "order": 2
+        },
+        {
+            "id": "ac15c571-d32b-4e57-8e3f-5dfa8faef8f1",
+            "name": "Critical",
+            "color": {
+                "r": 0.8799999952316284,
+                "g": 0.25,
+                "b": 0.25,
+                "a": 1.0
+            },
+            "order": 3
+        }
+    ],
+    "settings": {
+        "showCompletedInList": false,
+        "confirmOnDelete": true,
+        "autoMoveCompletedToBacklog": false,
+        "defaultSortMode": 0,
+        "showDeadlineWarning": true,
+        "deadlineWarnDays": 2,
+        "defaultLabel": ""
+    }
+}

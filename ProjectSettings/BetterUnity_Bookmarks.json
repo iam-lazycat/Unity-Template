@@ -1,0 +1,22 @@
+{
+    "bookmarks": [
+        {
+            "id": "1e208e52-d657-4c47-b94f-533c4c0474ab",
+            "label": "Testing_Scene View",
+            "scenePath": "Assets/_Project/Scenes/Testing/Testing_Scene.unity",
+            "position": {
+                "x": 0.5363063812255859,
+                "y": 4.2225213050842289,
+                "z": 0.9340953826904297
+            },
+            "rotation": {
+                "x": 0.05197052285075188,
+                "y": -0.8935477137565613,
+                "z": 0.10718272626399994,
+                "w": 0.4329478144645691
+            },
+            "size": 12.12435531616211,
+            "orthographic": false
+        }
+    ]
+}

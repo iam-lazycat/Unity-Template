@@ -1,0 +1,15 @@
+{
+    "Tasks": [
+        {
+            "Id": "0db83f34-624c-4336-9ca6-7fa9665adb6f",
+            "Title": "New Task",
+            "Description": "",
+            "Priority": 1,
+            "Label": "",
+            "Deadline": "",
+            "Status": 0,
+            "InBacklog": false,
+            "Attachments": []
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "bookmarks": [
+        {
+            "id": "549cb8fb-6fca-4b68-9804-1dffdc1199e7",
+            "guid": "0cc300915ca7fb64788691a6f09e878b",
+            "label": "Bulk Rename",
+            "color": {
+                "r": 0.949999988079071,
+                "g": 0.75,
+                "b": 0.30000001192092898,
+                "a": 1.0
+            },
+            "showLabel": true,
+            "order": 0
+        },
+        {
+            "id": "bd1d85a9-a658-4adf-816d-b21125a29037",
+            "guid": "d8b22d5b387ae3c498fe40c0fe485257",
+            "label": "FolderIconModule",
+            "color": {
+                "r": 0.949999988079071,
+                "g": 0.75,
+                "b": 0.30000001192092898,
+                "a": 1.0
+            },
+            "showLabel": true,
+            "order": 1
+        }
+    ]
+}

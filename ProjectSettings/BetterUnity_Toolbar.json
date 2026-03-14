@@ -1,0 +1,48 @@
+{
+    "screenshot": {
+        "outputPath": "Screenshots",
+        "selectedPresetIndex": 3,
+        "useCustomSize": false,
+        "customWidth": 1920,
+        "customHeight": 1080,
+        "hideUI": true,
+        "target": 1,
+        "openAfterCapture": true,
+        "presets": [
+            {
+                "id": "44beb5ff-fb4c-4b97-9976-c53f0e088792",
+                "name": "HD",
+                "width": 1280,
+                "height": 720
+            },
+            {
+                "id": "e9a40e42-92a8-4c51-ae81-c539876fe179",
+                "name": "Full HD",
+                "width": 1920,
+                "height": 1080
+            },
+            {
+                "id": "a0f9eb78-2680-47ff-a0db-9f3c105b2a22",
+                "name": "2K",
+                "width": 2560,
+                "height": 1440
+            },
+            {
+                "id": "ec626471-41a3-4e9d-b8df-750a6411361a",
+                "name": "4K",
+                "width": 3840,
+                "height": 2160
+            }
+        ]
+    },
+    "hiddenScenes": [
+        "2afaf5c953cfc3b4087dd03f16e9af75",
+        "e37fa346d19854c4b949733b2c2a135b",
+        "740d01fd798257848882b588ee5aa980",
+        "ea4aaae2cee5160458873d4e80fcef90",
+        "a1177a230e79f314683b1fc4867bb4dd",
+        "8a332370b4afd3c42adff1d55fd59bbd",
+        "3fe7f49864db35c419623c5112a65cd1",
+        "cc778ff8e7d7b874d9ef5cf06279e322"
+    ]
+}
