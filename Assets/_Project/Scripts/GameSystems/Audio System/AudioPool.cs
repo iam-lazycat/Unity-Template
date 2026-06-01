@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     /// <summary>
     /// Object pool for AudioSources, one stack per bus.

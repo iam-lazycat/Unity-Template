@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     /// <summary>
     /// Component for any world object that emits persistent or recurring 3D audio —
@@ -83,15 +83,15 @@ namespace StudioAudio
             if (AudioManager.Instance == null || clip == null) return;
             if (IsPlaying) return;
 
-            _handle = AudioManager.Instance.Play(
-                AudioPlayRequest.For(clip)
-                    .OnBus(bus)
-                    .WithVolume(volume)
-                    .At(transform.position, spatialConfig)
-                    .Looping()
-            );
+            var request = AudioPlayRequest.For(clip)
+                .OnBus(bus)
+                .WithVolume(volume)
+                .At(transform.position, spatialConfig);
 
-            // Correct: loop flag applied but handle IsLooping also set
+            if (loop) request = request.Looping();
+
+            _handle = AudioManager.Instance.Play(request);
+
             if (_handle.IsValid)
                 _handle.IsLooping = loop;
         }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     // ══════════════════════════════════════════════════════════════════════════════
     // ENUMS

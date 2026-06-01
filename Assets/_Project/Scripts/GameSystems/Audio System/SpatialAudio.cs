@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     /// <summary>
     /// Pure utility class: no state, no MonoBehaviour, no singleton.

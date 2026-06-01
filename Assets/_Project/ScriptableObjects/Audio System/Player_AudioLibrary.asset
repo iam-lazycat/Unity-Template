@@ -1,0 +1,456 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 136d4792b20cae24a91df25a02fa33fc, type: 3}
+  m_Name: Player_AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::LazyCat.AudioSystem.AudioLibrary
+  categories:
+  - prefix: Footsteps
+    entries:
+    - key: footstep_wood_1
+      clip: {fileID: 8300000, guid: 20fcfd72a5e0cab4589eff055e99553b, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_wood_2
+      clip: {fileID: 8300000, guid: edcc001aa56f04840a872c78ba312fcc, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_wood_3
+      clip: {fileID: 8300000, guid: 477a9a41111b8c54183ec584f8fb41b1, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_wood_4
+      clip: {fileID: 8300000, guid: af630122522e6c74697970922598cb81, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_wood_5
+      clip: {fileID: 8300000, guid: 261dafc7045f88e4e9f4f2788e1499fb, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_metal_1
+      clip: {fileID: 8300000, guid: 7918226eb836d9d4bb4b28e44703c7ab, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_metal_2
+      clip: {fileID: 8300000, guid: 703c726b9ca664c449b291d8905d64e1, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_metal_3
+      clip: {fileID: 8300000, guid: c03f66aaa03e71e49a02cc293111a6b9, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_metal_4
+      clip: {fileID: 8300000, guid: 2ffe9caf560e4914bb175c61da195952, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_metal_5
+      clip: {fileID: 8300000, guid: e03efc6f87f925b4c817d1d19bcab8af, type: 3}
+      bus: 2
+      volume: 0.8
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_grass_1
+      clip: {fileID: 8300000, guid: 689eca0984d2b4b41ad26427cbd5a224, type: 3}
+      bus: 2
+      volume: 0.7
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_grass_2
+      clip: {fileID: 8300000, guid: f82446c9741531e40be4dfc4210bf9ca, type: 3}
+      bus: 2
+      volume: 1
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_grass_3
+      clip: {fileID: 8300000, guid: d86c9973a9db4734a9fc72da98d956b1, type: 3}
+      bus: 2
+      volume: 1
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_gravel_1
+      clip: {fileID: 8300000, guid: e24aede9e4b1628459d086d8a0a01022, type: 3}
+      bus: 2
+      volume: 0.7
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_gravel_2
+      clip: {fileID: 8300000, guid: 900aca8146cab3b489ea731eb81300cc, type: 3}
+      bus: 2
+      volume: 0.7
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_gravel_3
+      clip: {fileID: 8300000, guid: 558b280c5717d1345969085ba1e116a4, type: 3}
+      bus: 2
+      volume: 0.7
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.3
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_gravel_4
+      clip: {fileID: 8300000, guid: b40692cf731aae14e80893af1b1b8002, type: 3}
+      bus: 2
+      volume: 0.7
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+    - key: footstep_gravel_5
+      clip: {fileID: 8300000, guid: 08b4c305b4d61b942af1f369a1d3ab59, type: 3}
+      bus: 2
+      volume: 0.7
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 1
+      pitchVariance: 0.2
+      spatialConfig:
+        spatialBlend: 1
+        minDistance: 1
+        maxDistance: 10
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 1
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0
+  - prefix: Player
+    entries:
+    - key: player_breathing
+      clip: {fileID: 8300000, guid: 62ce6f9366be526439b5706036c91f04, type: 3}
+      bus: 2
+      volume: 1
+      pitch: 1
+      fadeIn: 0
+      fadeOut: 0.2
+      loop: 0
+      randomizePitch: 0
+      pitchVariance: 0.05
+      spatialConfig:
+        spatialBlend: 0
+        minDistance: 0
+        maxDistance: 0
+        rolloffMode: 0
+        spread: 0
+        dopplerLevel: 0
+        enableOcclusion: 0
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 0
+        occludedVolume: 0
+        occlusionSmoothSpeed: 0

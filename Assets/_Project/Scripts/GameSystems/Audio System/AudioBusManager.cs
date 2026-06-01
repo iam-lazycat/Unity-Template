@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     /// <summary>
     /// Owns all AudioMixer group references and exposes volume, mute, and snapshot control.

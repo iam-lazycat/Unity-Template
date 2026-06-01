@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     // ══════════════════════════════════════════════════════════════════════════════
     // DATA
@@ -118,6 +118,7 @@ namespace StudioAudio
         private readonly List<StemPlayer>               _oldStems    = new List<StemPlayer>(8);
 
         private MusicState _currentState;
+        private List<AudioHandle> _activeHandles;
 
         // Transition fade state — time-based, no coroutine
         private float _transitionDuration;
@@ -169,7 +170,7 @@ namespace StudioAudio
                     if (stem.clip == null) continue;
 
                     // Request a source via event — MusicDirector doesn't touch the pool directly
-                    AudioSource src = OnNeedsSource?.Invoke(AudioBus.Music, null);
+                    AudioSource src = OnNeedsSource?.Invoke(AudioBus.Music, _activeHandles);
                     if (src == null) continue;
 
                     src.clip         = stem.clip;
@@ -271,6 +272,10 @@ namespace StudioAudio
                 }
                 _oldStems.Clear();
             }
+        }
+        internal void SetActiveHandles(List<AudioHandle> handles)
+        {
+            _activeHandles = handles;
         }
 
         // ── Private helpers ───────────────────────────────────────────────────

@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="Nobi.UiRoundedCorners.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="LazyCat.BetterUnity.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>

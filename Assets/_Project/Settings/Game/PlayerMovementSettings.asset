@@ -18,6 +18,10 @@ MonoBehaviour:
   jumpForce: 10
   gravity: 50
   airControl: 0.15
+  enableCoyoteTime: 1
+  coyoteTime: 0.12
+  enableJumpBuffer: 1
+  jumpBufferTime: 0.15
   standingHeight: 2
   crouchHeight: 1
   crouchTransitionSpeed: 6

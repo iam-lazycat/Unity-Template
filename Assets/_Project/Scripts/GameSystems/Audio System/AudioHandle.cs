@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     /// <summary>
     /// Returned to the caller on every Play* call. Provides full runtime control

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace StudioAudio
+namespace LazyCat.AudioSystem
 {
     /// <summary>
     /// Master singleton orchestrating all audio subsystems.
@@ -87,8 +87,9 @@ namespace StudioAudio
             );
 
             // 3. Boot MusicDirector
-            Music               = new MusicDirector();
+            Music = new MusicDirector();
             Music.StemFadeSpeed = stemFadeSpeed;
+            Music.SetActiveHandles(_active);
 
             // 4. Wire MusicDirector ↔ Pool via events
             //    MusicDirector fires these; AudioManager maps them to pool calls.

@@ -1,8 +1,8 @@
 using UnityEngine;
 
 // MULTIPLAYER: on remote players, read VelocityX/Z/Speed/IsCrouching/IsSprinting
-// from NetworkVariables synced by the owner, then set them here on the remote copy
-// The animator driving logic stays identical — only the data source changes
+// from NetworkVariables synced by the owner, then set them here on the remote copy.
+// The animator driving logic stays identical — only the data source changes.
 
 
 [RequireComponent(typeof(FirstPersonController))]
@@ -26,39 +26,37 @@ public class PlayerAnimatorController : MonoBehaviour
     [SerializeField] private float walkSpeedThreshold = 3.5f;
 
     [Tooltip("Matches your MovementSettings.runSpeed — blend tree run/sprint boundary.")]
-    [SerializeField] private float runSpeedThreshold  = 6f;
+    [SerializeField] private float runSpeedThreshold = 6f;
 
 #if UNITY_EDITOR
     [Header("Debug")]
     [SerializeField] private bool logParameters = false;
 #endif
 
-    // ── Animator parameter hashes — computed once, zero string alloc per frame ──
+    // ── Animator parameter hashes ─────────────────────────────────────────
 
-    private static readonly int HashVelocityX   = Animator.StringToHash("VelocityX");
-    private static readonly int HashVelocityZ   = Animator.StringToHash("VelocityZ");
-    private static readonly int HashSpeed       = Animator.StringToHash("Speed");
-    private static readonly int HashIsGrounded  = Animator.StringToHash("IsGrounded");
+    private static readonly int HashVelocityX = Animator.StringToHash("VelocityX");
+    private static readonly int HashVelocityZ = Animator.StringToHash("VelocityZ");
+    private static readonly int HashSpeed = Animator.StringToHash("Speed");
+    private static readonly int HashIsGrounded = Animator.StringToHash("IsGrounded");
     private static readonly int HashIsCrouching = Animator.StringToHash("IsCrouching");
     private static readonly int HashIsSprinting = Animator.StringToHash("IsSprinting");
-    private static readonly int HashIsJumping   = Animator.StringToHash("IsJumping");
+    private static readonly int HashIsJumping = Animator.StringToHash("IsJumping");
 
     // ── Private state ─────────────────────────────────────────────────────
 
     private FirstPersonController _controller;
 
-    // Smoothed velocity values fed into the blend tree
     private float _smoothVelocityX;
     private float _smoothVelocityZ;
     private float _smoothSpeed;
 
-    // Damp velocities for SmoothDamp
     private float _velX;
     private float _velZ;
     private float _velSpeed;
     private float _jumpCooldown;
 
-    // Cached state to detect changes without polling every frame
+    // Cached values used by UpdateCrouchSprint to detect divergence
     private bool _isSprinting;
     private bool _isCrouching;
 
@@ -68,7 +66,6 @@ public class PlayerAnimatorController : MonoBehaviour
     {
         _controller = GetComponent<FirstPersonController>();
 
-        // Auto-find animator on child mesh if not assigned
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
 
@@ -80,14 +77,15 @@ public class PlayerAnimatorController : MonoBehaviour
             return;
         }
 
-        // ── Wire FirstPersonController events ─────────────────────────────
-        // Same pattern as InteractionManager wiring Drag/Examine/HeldItem —
-        // event-driven, no polling for discrete state changes.
+        _controller.OnPlayerJump += HandleJump;
+        _controller.OnLand += OnLand;
 
-        _controller.OnPlayerJump   += OnJump;
-        _controller.OnLand         += OnLand;
-        _controller.OnCrouchStart  += OnCrouchStart;
-        _controller.OnCrouchEnd    += OnCrouchEnd;
+        // Crouch and sprint are now reconciled every frame by UpdateCrouchSprint,
+        // so these events are no longer needed for correctness. They are kept wired
+        // only if you want low-latency sub-frame hooks (e.g. audio, VFX). If you
+        // have no such hooks, remove these two lines and the handlers below.
+        _controller.OnCrouchStart += OnCrouchStart;
+        _controller.OnCrouchEnd += OnCrouchEnd;
         _controller.OnSprintToggle += OnSprintToggle;
     }
 
@@ -95,94 +93,117 @@ public class PlayerAnimatorController : MonoBehaviour
     {
         if (_controller == null) return;
 
-        _controller.OnPlayerJump   -= OnJump;
-        _controller.OnLand         -= OnLand;
-        _controller.OnCrouchStart  -= OnCrouchStart;
-        _controller.OnCrouchEnd    -= OnCrouchEnd;
+        _controller.OnPlayerJump -= HandleJump;
+        _controller.OnLand -= OnLand;
+        _controller.OnCrouchStart -= OnCrouchStart;
+        _controller.OnCrouchEnd -= OnCrouchEnd;
         _controller.OnSprintToggle -= OnSprintToggle;
     }
 
     private void Update()
     {
         if (_jumpCooldown > 0f) _jumpCooldown -= Time.deltaTime;
-        UpdateLocomotion();
-        UpdateGrounded();
+
+        // Single snapshot per frame — all decisions below read the same state.
+        // This eliminates the race condition where individual property reads
+        // could straddle a physics/controller update mid-frame.
+        FirstPersonController.ControllerState state = _controller.State;
+
+        UpdateLocomotion(state);
+        UpdateGrounded(state);
+        UpdateCrouchSprint(state);  // authoritative reconciler — catches API-forced changes too
 
 #if UNITY_EDITOR
-        if (logParameters) LogParams();
+        if (logParameters) LogParams(state);
 #endif
     }
 
     // ══════════════════════════ Locomotion ════════════════════════════════
 
-    private void UpdateLocomotion()
+    private void UpdateLocomotion(FirstPersonController.ControllerState state)
     {
-        // Get world-space velocity from controller, convert to local space
-        // so blend tree directions match the character's facing direction
-        Vector3 worldVelocity = _controller.Velocity;
-        Vector3 localVelocity = transform.InverseTransformDirection(worldVelocity);
+        Vector3 localVelocity = transform.InverseTransformDirection(state.Velocity);
 
-        // Normalize to blend tree space:
-        //   walk  = 0.5  (positions in blend tree)
-        //   run   = 1.0
-        //   sprint = 1.5
         float normalizedX = NormalizeVelocity(localVelocity.x);
         float normalizedZ = NormalizeVelocity(localVelocity.z);
-        float speed       = _controller.CurrentSpeed;
 
-        // Smooth all three — framerate-independent, no jitter
-        _smoothVelocityX = Mathf.SmoothDamp(_smoothVelocityX, normalizedX, ref _velX,     velocityDampTime);
-        _smoothVelocityZ = Mathf.SmoothDamp(_smoothVelocityZ, normalizedZ, ref _velZ,     velocityDampTime);
-        _smoothSpeed     = Mathf.SmoothDamp(_smoothSpeed,     speed,       ref _velSpeed, speedDampTime);
+        _smoothVelocityX = Mathf.SmoothDamp(_smoothVelocityX, normalizedX, ref _velX, velocityDampTime);
+        _smoothVelocityZ = Mathf.SmoothDamp(_smoothVelocityZ, normalizedZ, ref _velZ, velocityDampTime);
+        _smoothSpeed = Mathf.SmoothDamp(_smoothSpeed, state.CurrentSpeed, ref _velSpeed, speedDampTime);
 
-        animator.SetFloat(HashVelocityX,  _smoothVelocityX);
-        animator.SetFloat(HashVelocityZ,  _smoothVelocityZ);
-        animator.SetFloat(HashSpeed,      _smoothSpeed);
+        animator.SetFloat(HashVelocityX, _smoothVelocityX);
+        animator.SetFloat(HashVelocityZ, _smoothVelocityZ);
+        animator.SetFloat(HashSpeed, _smoothSpeed);
     }
 
-    private void UpdateGrounded()
+    private void UpdateGrounded(FirstPersonController.ControllerState state)
     {
-        animator.SetBool(HashIsGrounded, _controller.IsGrounded);
+        animator.SetBool(HashIsGrounded, state.IsGrounded);
+    }
+
+    // Reconciles crouch/sprint every frame from the authoritative controller state.
+    // This catches divergence caused by public API calls (SetCrouchEnabled, ForceStop, etc.)
+    // that don't fire events. Events are now fast hints; this is the source of truth.
+    private void UpdateCrouchSprint(FirstPersonController.ControllerState state)
+    {
+        if (_isCrouching != state.IsCrouching)
+        {
+            _isCrouching = state.IsCrouching;
+            animator.SetBool(HashIsCrouching, _isCrouching);
+        }
+
+        if (_isSprinting != state.IsSprinting)
+        {
+            _isSprinting = state.IsSprinting;
+            animator.SetBool(HashIsSprinting, _isSprinting);
+        }
     }
 
     // ══════════════════════════ Event Handlers ════════════════════════════
 
-    private void OnJump()
+    // Gate 1: controller already validated physics (CanJump, grounded/coyote, buffer).
+    // Gate 2: animator validates its own preconditions before accepting the trigger.
+    // Both must pass — neither blindly trusts the other.
+    private void HandleJump(FirstPersonController.ControllerState state)
     {
+        // Gate 1 — controller must have permitted the jump
+        if (!state.CanJump) return;
+
+        // Gate 2 — animator-side cooldown (prevents double-trigger on same landing frame)
         if (_jumpCooldown > 0f) return;
+
+        // Gate 3 — animator re-confirms grounded or coyote window at the moment of the event.
+        // Mirrors the controller's own canJumpNow check so both systems agree independently.
+        bool groundedOrCoyote = state.IsGrounded || state.CoyoteTimeRemaining > 0f;
+        if (!groundedOrCoyote) return;
+
+        // Gate 4 — reject if the animator is in a state tagged NoJump
+        // (e.g. landing recovery, crouch transition, cinematic lock).
+        // Tag states in the Animator Controller with "NoJump" to block jump triggers.
+        AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+        if (current.IsTag("NoJump")) return;
+
         _jumpCooldown = 0.6f;
-        animator.ResetTrigger(HashIsJumping); // clear any pending trigger first
+        animator.ResetTrigger(HashIsJumping);
         animator.SetTrigger(HashIsJumping);
     }
 
     private void OnLand()
     {
-        // Trigger auto-resets — nothing to do here
-        // Landing is handled by IsGrounded bool in UpdateGrounded()
+        // Landing is handled deterministically by IsGrounded in UpdateGrounded().
+        // Add landing-specific effects here (e.g. impact VFX, camera shake) if needed.
     }
 
-    private void OnCrouchStart()
-    {
-        _isCrouching = true;
-        animator.SetBool(HashIsCrouching, true);
-    }
-
-    private void OnCrouchEnd()
-    {
-        _isCrouching = false;
-        animator.SetBool(HashIsCrouching, false);
-    }
-
-    private void OnSprintToggle(bool sprinting)
-    {
-        _isSprinting = sprinting;
-        animator.SetBool(HashIsSprinting, sprinting);
-    }
+    // These are now fast hints only. UpdateCrouchSprint reconciles every frame
+    // and is the authoritative source. Safe to remove if you have no sub-frame hooks.
+    private void OnCrouchStart() { /* UpdateCrouchSprint handles it */ }
+    private void OnCrouchEnd() { /* UpdateCrouchSprint handles it */ }
+    private void OnSprintToggle(bool _) { /* UpdateCrouchSprint handles it */ }
 
     // ══════════════════════════ Helpers ═══════════════════════════════════
 
     /// <summary>
-    /// Maps a world velocity component to blend tree space:
+    /// Maps a velocity component to blend tree space:
     ///   0          → 0     (idle)
     ///   walkSpeed  → ±0.5  (walk positions in blend tree)
     ///   runSpeed   → ±1.0  (run positions)
@@ -193,7 +214,7 @@ public class PlayerAnimatorController : MonoBehaviour
         if (Mathf.Abs(v) < 0.01f) return 0f;
 
         float sign = Mathf.Sign(v);
-        float abs  = Mathf.Abs(v);
+        float abs = Mathf.Abs(v);
 
         if (abs <= walkSpeedThreshold)
             return sign * Mathf.InverseLerp(0f, walkSpeedThreshold, abs) * 0.5f;
@@ -201,16 +222,16 @@ public class PlayerAnimatorController : MonoBehaviour
         if (abs <= runSpeedThreshold)
             return sign * Mathf.Lerp(0.5f, 1f, Mathf.InverseLerp(walkSpeedThreshold, runSpeedThreshold, abs));
 
-        // Sprint range — clamp at 1.5 (sprint position in blend tree)
         return sign * Mathf.Clamp(Mathf.Lerp(1f, 1.5f, Mathf.InverseLerp(runSpeedThreshold, runSpeedThreshold * 1.2f, abs)), 1f, 1.5f);
     }
 
 #if UNITY_EDITOR
-    private void LogParams()
+    private void LogParams(FirstPersonController.ControllerState state)
     {
         Debug.Log($"[AnimCtrl] VelX={_smoothVelocityX:F2} VelZ={_smoothVelocityZ:F2} " +
-                  $"Speed={_smoothSpeed:F2} Grounded={_controller.IsGrounded} " +
-                  $"Crouch={_isCrouching} Sprint={_isSprinting}");
+                  $"Speed={_smoothSpeed:F2} Grounded={state.IsGrounded} " +
+                  $"Crouch={_isCrouching} Sprint={_isSprinting} " +
+                  $"CoyoteT={state.CoyoteTimeRemaining:F2} JumpBuf={state.JumpBufferRemaining:F2}");
     }
 #endif
 }
